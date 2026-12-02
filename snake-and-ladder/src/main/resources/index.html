@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team 7 · Snakes & Ladders</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <h1>Snakes &amp; Ladders</h1>
+        <span>TEAM 7 / BOARD GAME</span>
+    </header>
+
+    <!-- Name and avatar selection -->
+    <main id="setup" class="setup">
+        <section class="welcome">
+            <p class="eyebrow">A LITTLE LUCK. GOOD COMPANY.</p>
+            <h2>A seat at the table.</h2>
+            <p>Choose your name and pawn, then invite your friends.</p>
+
+            <form id="joinForm">
+                <label for="mode">How would you like to play?</label>
+                <select id="mode">
+                    <option value="create">Create a room</option>
+                    <option value="join">Join a room</option>
+                </select>
+
+                <label for="playerName">Your name</label>
+                <input id="playerName" maxlength="24" autocomplete="nickname" placeholder="Your nickname" required>
+
+                <fieldset>
+                    <legend>Your pawn</legend>
+                    <div id="avatarChoices" class="avatar-choices"></div>
+                </fieldset>
+
+                <div id="roomField" hidden>
+                    <label for="roomCode">Room code</label>
+                    <input id="roomCode" autocomplete="off" placeholder="Enter your friend's room code">
+                </div>
+
+                <button id="joinButton" class="primary" type="submit">
+                    Create the table →
+                </button>
+
+                <p id="setupMessage" class="message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="rooms card">
+            <div class="section-heading">
+                <h2>Open tables</h2>
+                <button id="refreshRooms" class="secondary" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <p class="muted">Join a room that is waiting for players.</p>
+            <div id="roomList"></div>
+        </section>
+    </main>
+
+    <!-- Lobby and game -->
+    <main id="game" class="game-layout" hidden>
+        <section class="play-area">
+            <div class="room-toolbar">
+                <span id="roomLabel"></span>
+
+                <div>
+                    <button id="copyInvite" class="secondary" type="button">
+                        Copy invite
+                    </button>
+
+                    <button id="leaveButton" class="secondary" type="button">
+                        Leave
+                    </button>
+                </div>
+            </div>
+
+            <section id="lobby" class="lobby">
+                <p class="eyebrow">YOUR TABLE IS READY</p>
+                <h2>Gather around the table.</h2>
+
+                <div id="lobbyPawns" class="lobby-pawns"></div>
+
+                <p id="lobbyMessage"></p>
+
+                <button id="startButton" class="primary" type="button">
+                    Start match →
+                </button>
+            </section>
+
+            <section id="boardSection" hidden>
+                <p class="board-note">
+                    THE BOARD · Red ring and YOU mark your pawn
+                </p>
+
+                <div class="board-frame">
+                    <canvas id="board" width="1000" height="1000" aria-label="Snakes and ladders board">
+                        Your browser needs canvas support to display the board.
+                    </canvas>
+                </div>
+
+                <div class="controls">
+                    <div>
+                        <strong id="turnLabel"></strong>
+                        <p id="lastMove">Land exactly on 100.</p>
+                    </div>
+
+                    <div class="roll-controls">
+                        <div id="smallDie" class="die small-die" aria-label="Waiting for a roll"></div>
+
+                        <button id="rollButton" class="primary" type="button">
+                            Roll dice →
+                        </button>
+                    </div>
+                </div>
+
+                <div id="finalResults" class="card final-results" hidden>
+                    <h2 id="winnerTitle"></h2>
+                    <ol id="rankingList"></ol>
+
+                    <button id="rematchButton" class="primary" type="button">
+                        Play again →
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <aside class="sidebar">
+            <section class="card">
+                <h2>Players</h2>
+                <div id="playerList"></div>
+            </section>
+
+            <section class="card">
+                <h2>Last moves</h2>
+                <ol id="moveList" class="move-list" aria-live="polite"></ol>
+            </section>
+
+            <section class="card">
+                <h2>Table notes</h2>
+                <p id="connectionStatus" class="muted">
+                    Connected.
+                </p>
+                <p class="muted">
+                    Everyone sees the same board and moves.
+                    The large dice appears only for the person rolling.
+                </p>
+            </section>
+        </aside>
+    </main>
+
+    <!-- Appears only in the rolling player's browser -->
+    <section id="diceOverlay" class="dice-overlay" role="dialog" aria-modal="true" aria-labelledby="diceTitle" hidden>
+        <div class="dice-card">
+            <p class="eyebrow">A LITTLE POSSIBILITY</p>
+            <h2 id="diceTitle">Rolling…</h2>
+            <p id="diceDetail"></p>
+
+            <div id="largeDie" class="die large-die"></div>
+
+            <button id="continueButton" class="primary" type="button" disabled>
+                Continue to board →
+            </button>
+
+            <p id="countdown" class="muted"></p>
+        </div>
+    </section>
+
+    <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+</body>
+
+</html>
