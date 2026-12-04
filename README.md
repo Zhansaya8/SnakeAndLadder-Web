@@ -5,7 +5,6 @@
 ### *by Team 7 — **No Game No Life***
 *Our Java Snakes & Ladders, now in the browser: a Spring Boot server running the game rules, with an HTML + JavaScript front end.*
 
-<!-- ✏️ Replace with a screenshot of the WEB version (this link is the Swing screenshot) -->
 <img width="720" alt="gameplay" src="https://github.com/user-attachments/assets/04d6329d-0732-4d33-921d-37a67bba46a9" />
 
 ---
@@ -83,7 +82,7 @@ If your roll would take you past 100, you stay where you are.
 ### 🏃 Run it
 
 ```bash
-git clone https://github.com/<your-username>/SnakeAndLadder-Web.git   # ✏️ put the real repo URL here
+git clone https://github.com/Zhansaya8/SnakeAndLadder-Web.git
 cd SnakeAndLadder-Web/snake-and-ladder
 ```
 
