@@ -5,7 +5,7 @@
 ### *by Team 7 — **No Game No Life***
 *Our Java Snakes & Ladders, now in the browser: a Spring Boot server running the game rules, with an HTML + JavaScript front end.*
 
-<img width="720" alt="gameplay" src="https://github.com/user-attachments/assets/04d6329d-0732-4d33-921d-37a67bba46a9" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/1e3b3460-3b07-466f-b1b0-c02f19a36e76" />
 
 ---
 
