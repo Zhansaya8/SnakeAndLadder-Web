@@ -207,16 +207,6 @@ What we test:
 
 ---
 
-## 🩹 Bumps Along the Way
-
-<!-- ✏️ Fill this in with real problems you hit while building the web version -->
-
-| 😵 Problem | 🔍 Cause | ✅ Fix |
-|---|---|---|
-| | | |
-
----
-
 ## 💖 Meet the Team
 
 <div align="center">
